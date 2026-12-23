@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import About from "@/components/sections/About";
+import Blog from "@/components/sections/Blog";
 import Departures from "@/components/sections/Departures";
 import FeaturedMountaineering from "@/components/sections/FeaturedMountaineering";
 import FeaturedTreks from "@/components/sections/FeaturedTreks";
+import Gallery from "@/components/sections/Gallery";
 import Hero from "@/components/sections/Hero";
 import Testimonials from "@/components/sections/Testimonials";
+import { getLatestPosts } from "@/data/blog";
 import { getUpcomingDepartures } from "@/data/departures";
+import { getGalleryItems } from "@/data/gallery";
 import { getFeaturedExpeditions } from "@/data/mountaineering";
 import { getTestimonials } from "@/data/testimonials";
 import { getFeaturedTreks } from "@/data/treks";
@@ -15,11 +19,13 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [treks, departures, expeditions, testimonials] = await Promise.all([
+  const [treks, departures, expeditions, testimonials, gallery, posts] = await Promise.all([
     getFeaturedTreks(),
     getUpcomingDepartures(),
     getFeaturedExpeditions(),
     getTestimonials(),
+    getGalleryItems(),
+    getLatestPosts(),
   ]);
 
   return (
@@ -30,6 +36,8 @@ export default async function Home() {
       <Departures departures={departures} />
       <FeaturedMountaineering expeditions={expeditions} />
       <Testimonials testimonials={testimonials} />
+      <Gallery items={gallery} />
+      <Blog posts={posts} />
     </main>
   );
 }

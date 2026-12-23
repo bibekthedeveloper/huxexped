@@ -3,6 +3,7 @@
 import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useRef } from "react";
 import type { Testimonial } from "@/data/testimonials";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
@@ -93,21 +94,46 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
         <Image src="/images/about-bg.jpg" alt="" fill sizes="100vw" quality={75} className="object-cover opacity-12" />
       </div>
 
+      {/* Soft bronze glow to anchor the section */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/3 left-1/2 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-bronze/8 blur-3xl"
+      />
+
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <p data-reveal className="text-xs font-semibold tracking-[0.3em] text-ink/70 uppercase">
-          Traveller <span className="text-bronze">Stories</span>
-        </p>
-        <h2
-          id="testimonials-title"
-          data-reveal
-          data-words
-          className="mt-5 max-w-3xl font-display text-4xl leading-[1.05] font-bold md:text-6xl"
-        >
-          Don&rsquo;t take <span className="text-bronze">our word</span> for it
-        </h2>
-        <p data-reveal data-words className="mt-5 max-w-xl text-base leading-relaxed text-ink/70 md:text-lg">
-          Honest words from the travellers and climbers who have walked these trails with us.
-        </p>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p data-reveal className="text-xs font-semibold tracking-[0.3em] text-ink/70 uppercase">
+              Traveller <span className="text-bronze">Stories</span>
+            </p>
+            <h2
+              id="testimonials-title"
+              data-reveal
+              data-words
+              className="mt-5 max-w-3xl font-display text-4xl leading-[1.05] font-bold md:text-6xl"
+            >
+              Don&rsquo;t take <span className="text-bronze">our word</span> for it
+            </h2>
+            <p data-reveal data-words className="mt-5 max-w-xl text-base leading-relaxed text-ink/70 md:text-lg">
+              Honest words from the travellers and climbers who have walked these trails with us.
+            </p>
+          </div>
+
+          {/* Desktop CTA: sliding bronze fill + lift */}
+          <Link
+            href="/testimonials"
+            data-reveal
+            aria-label="View all traveller testimonials"
+            className="group relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden self-start rounded-full border border-ink/15 bg-white/70 px-6 py-3 text-sm font-semibold text-ink shadow-[0_2px_10px_-4px_rgb(15_30_46/0.15)] backdrop-blur transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-bronze hover:text-snow hover:shadow-[0_12px_28px_-10px_rgb(168_122_62/0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze md:self-auto"
+          >
+            {/* Sliding fill layer */}
+            <span
+              aria-hidden
+              className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-bronze to-[#8a5a2b] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
+            />
+            View all stories
+          </Link>
+        </div>
       </div>
 
       <div
@@ -125,6 +151,22 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Mobile-only secondary CTA under the carousel */}
+      <div className="relative mx-auto mt-6 max-w-7xl px-5 md:hidden">
+        <Link
+          href="/testimonials"
+          data-reveal
+          className="group relative isolate inline-flex w-full items-center justify-center overflow-hidden rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-snow shadow-[0_8px_24px_-12px_rgb(15_30_46/0.6)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:shadow-[0_16px_36px_-14px_rgb(15_30_46/0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+        >
+          {/* Shine sweep */}
+          <span
+            aria-hidden
+            className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[120%] group-hover:opacity-100 motion-reduce:hidden"
+          />
+          Read all traveller stories
+        </Link>
       </div>
     </section>
   );

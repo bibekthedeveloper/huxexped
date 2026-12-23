@@ -19,7 +19,7 @@ export default function TestimonialCard({ testimonial: t }: { testimonial: Testi
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
-    <figure className="group flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgb(15_30_46/0.06),0_10px_28px_-14px_rgb(15_30_46/0.2)] ring-1 ring-ink/5 transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgb(15_30_46/0.06),0_28px_48px_-18px_rgb(15_30_46/0.3)] hover:ring-bronze/30 md:p-8">
+    <figure className="group flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgb(15_30_46/0.06),0_10px_28px_-14px_rgb(15_30_46/0.2)] ring-1 ring-ink/5 transition-[translate,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgb(15_30_46/0.06),0_28px_48px_-18px_rgb(15_30_46/0.3)] hover:ring-bronze/30 md:p-8">
       <div className="flex items-center justify-between">
         <QuotesIcon size={36} weight="fill" className="text-bronze" aria-hidden />
         <div role="img" aria-label={`Rated ${t.rating} out of 5`} className="flex gap-0.5">
