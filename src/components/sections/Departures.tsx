@@ -20,6 +20,21 @@ export default function Departures({ departures }: { departures: Departure[] }) 
           onEnter: (batch) =>
             gsap.to(batch, { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.12, overwrite: true }),
         });
+
+        // Exit toward Featured Mountaineering: content eases back as the next section lifts over it
+        gsap.to("[data-departures-inner]", {
+          scale: 0.97,
+          opacity: 0.4,
+          transformOrigin: "50% 100%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "bottom 75%",
+            end: "bottom 10%",
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
+        });
       });
     },
     { scope: root },
@@ -39,10 +54,10 @@ export default function Departures({ departures }: { departures: Departure[] }) 
         aria-hidden
         className="pointer-events-none absolute inset-0 [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]"
       >
-        <Image src="/images/about-bg.jpeg" alt="" fill sizes="100vw" quality={75} className="object-cover opacity-12" />
+        <Image src="/images/about-bg.jpg" alt="" fill sizes="100vw" quality={75} className="object-cover opacity-12" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+      <div data-departures-inner className="relative mx-auto max-w-7xl px-5 md:px-8">
         <p data-reveal className="text-xs font-semibold tracking-[0.3em] text-ink/70 uppercase">
           Upcoming <span className="text-bronze">Departures</span>
         </p>

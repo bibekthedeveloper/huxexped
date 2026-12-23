@@ -173,7 +173,7 @@ export default function About() {
         className="pointer-events-none absolute inset-0 [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
       >
         <div data-about-bg className="absolute inset-x-0 -top-[10%] -bottom-[10%]">
-          <Image src="/images/about-bg.jpeg" alt="" fill sizes="100vw" quality={75} className="object-cover opacity-12" />
+          <Image src="/images/about-bg.jpg" alt="" fill sizes="100vw" quality={75} className="object-cover opacity-12" />
         </div>
       </div>
 
