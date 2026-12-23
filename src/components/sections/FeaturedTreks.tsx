@@ -180,7 +180,7 @@ export default function FeaturedTreks({ treks }: { treks: Trek[] }) {
               data-treks-fade
               className="text-xs font-semibold tracking-[0.3em] text-ink/70 uppercase motion-safe:invisible"
             >
-              Featured <span className="text-bronze">Treks</span>
+              Signature <span className="text-bronze">Treks</span>
             </p>
             <h2
               id="featured-treks-title"

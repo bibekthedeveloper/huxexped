@@ -96,7 +96,7 @@ export default function FeaturedMountaineering({ expeditions }: { expeditions: E
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <p data-reveal className="text-xs font-semibold tracking-[0.3em] text-ink/70 uppercase">
-          Featured <span className="text-bronze">Mountaineering</span>
+          Signature <span className="text-bronze">Mountaineering</span>
         </p>
         <h2
           id="mountaineering-title"
