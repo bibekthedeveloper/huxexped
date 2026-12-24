@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
+import { useContact } from "@/components/providers/ContactProvider";
 import { navGroups } from "@/data/navigation";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -24,6 +25,7 @@ const label =
 
 export default function NavLinks({ onNavigate }: { onNavigate: () => void }) {
   const [open, setOpen] = useState<string | null>(null);
+  const { openContact } = useContact();
 
   return (
     <motion.nav
@@ -94,13 +96,16 @@ export default function NavLinks({ onNavigate }: { onNavigate: () => void }) {
       })}
 
       <motion.div variants={child} className="pl-3">
-        <Link
-          href="/contact"
-          onClick={onNavigate}
-          className="block rounded-full bg-snow px-5 py-2.5 text-sm font-bold whitespace-nowrap text-ink transition-colors duration-300 hover:bg-brass [[data-nav=light]_&]:bg-ink [[data-nav=light]_&]:text-snow [[data-nav=light]_&]:hover:bg-brass [[data-nav=light]_&]:hover:text-ink"
+        <button
+          type="button"
+          onClick={(e) => {
+            onNavigate();
+            openContact(e.currentTarget);
+          }}
+          className="block cursor-pointer rounded-full bg-snow px-5 py-2.5 text-sm font-bold whitespace-nowrap text-ink transition-colors duration-300 hover:bg-brass [[data-nav=light]_&]:bg-ink [[data-nav=light]_&]:text-snow [[data-nav=light]_&]:hover:bg-brass [[data-nav=light]_&]:hover:text-ink"
         >
           Get in Touch
-        </Link>
+        </button>
       </motion.div>
     </motion.nav>
   );

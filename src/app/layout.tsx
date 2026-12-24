@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import Navbar from "@/components/layout/Navbar";
+import ContactProvider from "@/components/providers/ContactProvider";
+import CurrencyProvider from "@/components/providers/CurrencyProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import { gotham, roba, seasons } from "@/lib/fonts";
+import { archivo, gotham, roba } from "@/lib/fonts";
 import { site } from "@/lib/site";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import CurrencyProvider from "@/components/providers/CurrencyProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "##0F1E2E",
+  themeColor: "#0F1E2E",
 };
 
 const jsonLd = {
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${gotham.variable} ${seasons.variable} ${roba.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${gotham.variable} ${roba.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -55,8 +56,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <CurrencyProvider>
           <SmoothScroll>
-            <Navbar />
-            {children}
+            <ContactProvider>
+              <Navbar />
+              {children}
+            </ContactProvider>
           </SmoothScroll>
         </CurrencyProvider>
       </body>

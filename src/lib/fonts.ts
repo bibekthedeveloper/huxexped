@@ -1,4 +1,11 @@
+import { Archivo } from "next/font/google";
 import localFont from "next/font/local";
+
+export const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+});
 
 export const gotham = localFont({
   src: [
@@ -8,17 +15,6 @@ export const gotham = localFont({
   ],
   variable: "--font-gotham",
   display: "swap",
-  fallback: ["system-ui", "sans-serif"],
-});
-
-export const seasons = localFont({
-  src: [
-    { path: "../fonts/The Seasons Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/The Seasons Bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-seasons",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
 });
 
 export const roba = localFont({
