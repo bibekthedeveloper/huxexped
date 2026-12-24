@@ -30,3 +30,14 @@ export const navGroups = [
     ],
   },
 ];
+
+export const footerGroups = [
+  { label: "Treks", items: [{ label: "All Treks", href: "/treks" }] },
+  ...navGroups,
+];
+
+export const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions" },
+  { label: "Refund and Cancellation", href: "/refund-and-cancellation" },
+];

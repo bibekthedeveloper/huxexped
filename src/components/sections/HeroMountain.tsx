@@ -85,7 +85,7 @@ export default function HeroMountain() {
           data-hero-text
           className="mt-6 max-w-xs text-sm font-normal leading-relaxed text-ink/80 motion-safe:invisible md:max-w-lg md:text-base"
         >
-          {hero.text}
+          Expeditions to the world's most extraordinary Himalayan landscapes.
         </p>
       </div>
 

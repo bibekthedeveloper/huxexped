@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import { archivo, gotham, roba } from "@/lib/fonts";
 import { site } from "@/lib/site";
 import "./globals.css";
+import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ContactProvider>
               <Navbar />
               {children}
+              <Footer />
             </ContactProvider>
           </SmoothScroll>
         </CurrencyProvider>

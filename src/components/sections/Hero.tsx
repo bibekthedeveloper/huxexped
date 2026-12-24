@@ -119,7 +119,7 @@ export default function Hero() {
             data-hero-text
             className="mt-6 max-w-xs text-right text-sm leading-relaxed text-snow/85 motion-safe:invisible md:mt-8 md:max-w-lg md:text-base"
           >
-            {hero.text}
+            {(hero as typeof hero & { text?: string }).text ?? ""}
           </p>
         </div>
       </div>
