@@ -74,18 +74,19 @@ export default function HeroMountain() {
         <Image src={art.peaks[2]} alt="" width={2400} height={1600} sizes="100vw" priority className="h-auto w-full grayscale" />
       </div>
 
-      <div className="relative z-30 mx-auto flex max-w-7xl flex-col items-end px-5 pt-[16vh] text-right md:px-8">
+            <div className="relative z-30 mx-auto flex max-w-7xl flex-col items-start px-5 pt-[22vh] text-left md:px-8">
         <h1
           data-hero-title
-          className="max-w-2xl font-display text-5xl leading-[1.05] motion-safe:invisible md:text-7xl"
+          className="max-w-xl font-display text-5xl leading-[1.05] motion-safe:invisible md:text-6xl"
         >
-          <span>{hero.lead}</span> <span className="text-brass">{hero.accent}</span>
+          <span>{hero.lead}</span> <span className="text-bronze">{hero.accent}</span>
         </h1>
         <p
           data-hero-text
-          className="mt-6 max-w-xs text-sm font-normal leading-relaxed text-ink/80 motion-safe:invisible md:max-w-lg md:text-base"
+          className="mt-5 max-w-xs text-sm leading-relaxed text-ink/80 motion-safe:invisible md:max-w-sm"
         >
-          Expeditions to the world's most extraordinary Himalayan landscapes.
+          Expeditions to the world&apos;s most extraordinary Himalayan landscapes, from remote valleys and quiet
+          high passes to serious mountaineering peaks.
         </p>
       </div>
 
