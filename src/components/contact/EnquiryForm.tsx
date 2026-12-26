@@ -498,8 +498,25 @@ export default function EnquiryForm({ onClose }: { onClose: () => void }) {
                           className="absolute left-[-9999px] h-px w-px opacity-0"
                         />
                         <p className="text-xs leading-relaxed text-ink/55">
-                          By sending this enquiry you agree that we may contact you about your trip. We never share your
-                          details.
+                          By sending this enquiry you agree that we may contact you about your trip. Please see our{" "}
+                          <a
+                            href="/privacy-policy"
+                            target="_blank"
+                            rel="noopener"
+                            className="underline underline-offset-2 hover:text-bronze"
+                          >
+                            Privacy Policy
+                          </a>{" "}
+                          and{" "}
+                          <a
+                            href="/terms-and-conditions"
+                            target="_blank"
+                            rel="noopener"
+                            className="underline underline-offset-2 hover:text-bronze"
+                          >
+                            Terms and Conditions
+                          </a>
+                          . We never share your details.
                         </p>
                       </>
                     )}

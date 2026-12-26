@@ -56,7 +56,7 @@ export default function Navbar() {
     <MotionConfig reducedMotion="user">
       <header
         ref={header}
-        className="fixed inset-x-0 top-0 z-50 text-snow transition-colors duration-500 [[data-nav=light]_&]:text-ink"
+        className="fixed inset-x-0 top-0 z-50 text-snow transition-colors duration-500 [[data-nav=light]_&]:text-ink [[data-nav=paper]_&]:text-ink [[data-nav=paper]_&]:bg-snow/90 [[data-nav=paper]_&]:backdrop-blur-md [[data-nav=paper]_&]:border-b [[data-nav=paper]_&]:border-ink/10"
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
           <Link href="/" onClick={close} className="block overflow-hidden py-1">

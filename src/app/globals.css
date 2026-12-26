@@ -47,3 +47,11 @@
 html {
   overflow-x: hidden;
 }
+
+@media print {
+  header,
+  footer,
+  [data-no-print] {
+    display: none !important;
+  }
+}
